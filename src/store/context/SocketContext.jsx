@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
+import { SERVER_URL } from '../../config';
 
 const SocketContext = createContext(null);
 
@@ -12,7 +13,7 @@ export const SocketProvider = ({ children }) => {
 
   useEffect(() => {
     // Initialize socket connection to the backend
-    const newSocket = io('http://localhost:5000', {
+    const newSocket = io(SERVER_URL, {
       transports: ['websocket'],
     });
 

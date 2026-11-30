@@ -3,6 +3,7 @@ import { Icon } from "@iconify/react";
 import { motion, AnimatePresence } from "framer-motion";
 import { fadeUp, staggerContainer } from "../../../utils/animations";
 import TierDetailModal from "./TierDetailModal";
+import { SERVER_URL } from "../../../config";
 import { useTiers } from "../../../store/tanstackStore/services/queries";
 import { useSocket } from "../../../store/context/SocketContext";
 import { useQueryClient } from "@tanstack/react-query";
@@ -43,7 +44,7 @@ const InvestmentTiers = ({ onDonateClick }) => {
     amount: String(tier.amount).startsWith('$') ? tier.amount : `$${tier.amount}`,
     colorClass: COLORS[index % COLORS.length],
     modalImage: IMAGES[index % IMAGES.length],
-    audioSrc: tier.audioFileUrl ? `http://localhost:5000${tier.audioFileUrl}` : null,
+    audioSrc: tier.audioFileUrl ? `${SERVER_URL}${tier.audioFileUrl}` : null,
     longDescription: tier.audioDescription || tier.description || "Description not available."
   }));
 

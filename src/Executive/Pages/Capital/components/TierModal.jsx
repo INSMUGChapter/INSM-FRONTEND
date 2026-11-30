@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Icon } from "@iconify/react";
 import { useCreateTier, useUpdateTier, useDeleteTier } from "../../../../store/tanstackStore/services/queries";
 import { useQueryClient } from "@tanstack/react-query";
+import { SERVER_URL } from "../../../../config";
 
 const Toggle = ({ enabled, onChange, disabled }) => (
   <button
@@ -408,7 +409,7 @@ const TierModal = ({ isOpen, onClose, tier, mode = 'create' }) => {
                       {tier?.audioFileUrl && !fileToUpload && (
                         <audio 
                           ref={audioRef} 
-                          src={`http://localhost:5000${tier.audioFileUrl}`} 
+                          src={`${SERVER_URL}${tier.audioFileUrl}`} 
                           onEnded={() => setIsPlaying(false)} 
                           onTimeUpdate={handleTimeUpdate}
                           onLoadedMetadata={handleLoadedMetadata}
