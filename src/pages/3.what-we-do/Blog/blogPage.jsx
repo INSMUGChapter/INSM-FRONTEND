@@ -6,11 +6,7 @@ import { useArticles } from "../../../store/tanstackStore/services/queries";
 import { Icon } from "@iconify/react";
 
 const Blog = () => {
-  useSEO({
-    title: "Stories & Insights",
-    description:
-      "Read stories from the field, latest insights, and updates from the International Network for Single Mothers Uganda Chapter.",
-  });
+  useSEO();
 
   const { data: articles, isLoading } = useArticles({ status: 'PUBLISHED' });
 

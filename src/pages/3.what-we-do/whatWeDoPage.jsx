@@ -7,11 +7,7 @@ import PowerMovement from "./powerMovement";
 import useSEO from "../../hooks/useSEO";
 
 const WhatWeDoPage = () => {
-  useSEO({
-    title: "What We Do",
-    description:
-      "Learn about our Three Ropes model: The Safety Net, The Cooperative Structure, and Financial Independence for single mothers.",
-  });
+  useSEO();
 
   return (
     <div className="min-h-screen bg-brand-white">

@@ -3,11 +3,7 @@ import { Link } from "react-router-dom";
 import useSEO from "../../hooks/useSEO";
 
 const PrivacyPolicyPage = () => {
-  useSEO({
-    title: "Privacy Policy | INSM Uganda",
-    description:
-      "Securing the Data of the Movement. Read the International Network for Single Mothers Uganda Chapter privacy protocols regarding data protection and industrial integrity.",
-  });
+  useSEO();
 
   return (
     <div className="pt-32 pb-20 min-h-screen bg-brand-white">

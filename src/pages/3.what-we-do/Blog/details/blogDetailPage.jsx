@@ -4,11 +4,14 @@ import { Icon } from "@iconify/react";
 import { useArticle } from "../../../../store/tanstackStore/services/queries";
 import api, { incrementArticleView, incrementArticleRead } from "../../../../store/tanstackStore/services/api";
 import BlogRelatedArticles from "./blogRelatedArticles";
+import useSEO from "../../../../hooks/useSEO";
+import { PAGES, articleSeo } from "../../../../seo/pages";
 import { cleanArticleHtml } from "../../../../utils/cleanArticleHtml";
 
 const BlogDetailPage = () => {
   const { articleId } = useParams();
   const { data: article, isLoading } = useArticle(articleId);
+  useSEO(article ? articleSeo(article, api.defaults.baseURL) : PAGES["/what-we-do/blog"]);
   const [copied, setCopied] = useState(false);
 
   // Track views and reads

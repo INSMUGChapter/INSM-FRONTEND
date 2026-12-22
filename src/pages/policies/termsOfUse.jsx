@@ -3,11 +3,7 @@ import { Link } from "react-router-dom";
 import useSEO from "../../hooks/useSEO";
 
 const TermsOfUse = () => {
-  useSEO({
-    title: "Terms of Use | INSM Uganda",
-    description:
-      "Guidelines for Capital Partners, Technical Mentors, and Strategic Equippers. Review the protocols for nation-building within the INSM ecosystem.",
-  });
+  useSEO();
 
   return (
     <div className="pt-32 pb-20 min-h-screen bg-brand-white">

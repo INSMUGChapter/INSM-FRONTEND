@@ -2,17 +2,10 @@ import React, { useCallback, useEffect, useMemo } from "react";
 import { Formik } from "formik";
 import { Icon } from "@iconify/react";
 import * as Yup from "yup";
-import useSEO from "../../../hooks/useSEO";
 import { useCreateApplication } from "../../../store/tanstackStore/services/queries";
 import ugandaData from "../../../assets/uganda_regions.json";
 
 const CommunityEquipperForm = ({ isOpen, onClose }) => {
-  useSEO({
-    title: "Become a Community Equipper",
-    description:
-      "Join the Equipper Network to mobilize grassroots efforts and support single mothers in your community.",
-  });
-  
   const createApplicationMutation = useCreateApplication();
 
   const validationSchema = useMemo(

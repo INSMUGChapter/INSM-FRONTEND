@@ -1,11 +1,14 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { staggerContainer } from "../../../utils/animations";
+import useSEO from "../../../hooks/useSEO";
 import ContactHero from "./ContactHero";
 import ContactConnect from "./ContactConnect";
 import ContactForm from "./ContactForm";
 
 const ContactUs = () => {
+  useSEO();
+
   return (
     <>
       <ContactHero />

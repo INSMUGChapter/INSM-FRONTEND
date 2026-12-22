@@ -9,11 +9,7 @@ import useSEO from "../../../hooks/useSEO";
 import { useDefaultTier } from "../../../store/tanstackStore/services/queries";
 
 const DonatePage = () => {
-  useSEO({
-    title: "Partner With Us",
-    description:
-      "Invest in the economic dignity of single mothers in Uganda. Your contribution directly funds cooperative formation and financial literacy.",
-  });
+  useSEO();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedTier, setSelectedTier] = useState(null);

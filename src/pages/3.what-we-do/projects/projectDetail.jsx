@@ -7,10 +7,14 @@ import ProjectGallery from "./projectGallery";
 import ProjectUpdates from "./projectUpdates";
 import { useProject } from "../../../store/tanstackStore/services/queries";
 import { formatMoney, resolveImageUrl } from "../../../data/projectOptions";
+import api from "../../../store/tanstackStore/services/api";
+import useSEO from "../../../hooks/useSEO";
+import { PAGES, projectSeo } from "../../../seo/pages";
 
 const ProjectDetail = () => {
   const { projectId } = useParams();
   const { data: project, isLoading } = useProject(projectId);
+  useSEO(project ? projectSeo(project, api.defaults.baseURL) : PAGES["/what-we-do/projects/list"]);
   const [copied, setCopied] = useState(false);
   const [isDonationModalOpen, setIsDonationModalOpen] = useState(false);
   const [isRequestFormOpen, setIsRequestFormOpen] = useState(false);

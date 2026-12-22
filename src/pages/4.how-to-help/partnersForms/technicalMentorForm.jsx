@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useMemo } from "react";
 import { Formik } from "formik";
 import { Icon } from "@iconify/react";
 import * as Yup from "yup";
-import useSEO from "../../../hooks/useSEO";
 import { useCreateApplication } from "../../../store/tanstackStore/services/queries";
 
 /* ── Inline SVG icons for each expertise option ── */
@@ -14,12 +13,6 @@ const ExpertiseIcons = {
 };
 
 const TechnicalMentorForm = ({ isOpen, onClose }) => {
-  useSEO({
-    title: "Become a Technical Mentor",
-    description:
-      "Lend your expertise in Law, Finance, or Health to build the infrastructure of our movement for single mothers in Uganda.",
-  });
-  
   const createApplicationMutation = useCreateApplication();
 
   const validationSchema = useMemo(

@@ -5,11 +5,7 @@ import ROISection from "./roiSection";
 import useSEO from "../../hooks/useSEO";
 
 const JoinTheAssignment = () => {
-  useSEO({
-    title: "How to Help",
-    description:
-      "Join the assignment as a Technical Mentor, Community Equipper, or Corporate Ally to empower single mothers in Uganda.",
-  });
+  useSEO();
 
   return (
     <div className="min-h-screen">

@@ -5,11 +5,7 @@ import TheEngines from "./components/TheEngines";
 import StrategicConclusionCTA from "./components/StrategicConclusionCTA";
 
 const SeedPortals = () => {
-  useSEO({
-    title: "Seed Portals & 1k Club | INSM Uganda",
-    description:
-      "The dual engine of national transformation. Join the 1k Club or capitalize a Parish Seed Portal to secure Uganda's industrial future.",
-  });
+  useSEO();
 
   return (
     <div className="min-h-screen ">

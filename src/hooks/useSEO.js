@@ -1,50 +1,42 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { getSeo } from "../seo/pages";
+import { metaTags } from "../seo/tags";
 
-const useSEO = ({
-  title,
-  description,
-  image = '/logo.png',
-  url = window.location.href,
-}) => {
+/* Keeps the page's title and meta tags right while visitors move around the site.
+   Text for each page lives in src/seo/pages.js. Pass overrides only for pages
+   whose details come from the backend (articles and projects). */
+const useSEO = (overrides) => {
+  const { pathname } = useLocation();
+  const details = JSON.stringify(overrides || {});
+
   useEffect(() => {
-    // 1. Update Title
-    const formattedTitle = `${title} | INSM Uganda`;
-    document.title = formattedTitle;
+    const seo = getSeo(pathname, JSON.parse(details));
 
-    // 2. Helper to set or create meta tags
-    const setMetaTag = (attrName, attrValue, content) => {
-      let element = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+    document.title = seo.title;
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", seo.canonical);
+
+    metaTags(seo).forEach(([attr, name, content]) => {
+      let element = document.querySelector(`meta[${attr}="${name}"]`);
+      if (!content) {
+        element?.remove();
+        return;
+      }
       if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute(attrName, attrValue);
+        element = document.createElement("meta");
+        element.setAttribute(attr, name);
         document.head.appendChild(element);
       }
-      element.setAttribute('content', content);
-    };
-
-    // 3. Update Standard Meta Tags
-    setMetaTag('name', 'description', description);
-
-    // 4. Update Open Graph (Facebook/LinkedIn)
-    setMetaTag('property', 'og:title', formattedTitle);
-    setMetaTag('property', 'og:description', description);
-    setMetaTag('property', 'og:image', image);
-    setMetaTag('property', 'og:url', url);
-    setMetaTag('property', 'og:type', 'website');
-
-    // 5. Update Twitter Card
-    setMetaTag('name', 'twitter:card', 'summary_large_image');
-    setMetaTag('name', 'twitter:title', formattedTitle);
-    setMetaTag('name', 'twitter:description', description);
-    setMetaTag('name', 'twitter:image', image);
-
-    // Cleanup (optional but good for SPA to revert to defaults if needed, 
-    // though usually next route overwrites it)
-    return () => {
-      // We don't necessarily remove tags on unmount because the next 
-      // component will immediately update them.
-    };
-  }, [title, description, image, url]);
+      element.setAttribute("content", content);
+    });
+  }, [pathname, details]);
 };
 
 export default useSEO;

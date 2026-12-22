@@ -2,6 +2,7 @@ import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import { useProjects } from "../../../store/tanstackStore/services/queries";
+import useSEO from "../../../hooks/useSEO";
 import { CATEGORY_STRUCTURE, STATUS_LABELS, formatMoney, resolveImageUrl } from "../../../data/projectOptions";
 
 // Checkbox component
@@ -24,6 +25,8 @@ const ChevronIcon = ({ isOpen }) => (
 );
 
 const ProjectsList = () => {
+  useSEO();
+
   const { data: projectsData = [], isLoading } = useProjects();
 
   // Subcategory checkbox selections

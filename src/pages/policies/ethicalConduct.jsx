@@ -6,11 +6,7 @@ import DeletionRequestForm from "./DeletionRequestForm";
 const EthicalConduct = () => {
   const [isDeletionModalOpen, setIsDeletionModalOpen] = useState(false);
 
-  useSEO({
-    title: "Ethical Compliance & Security | INSM Uganda",
-    description:
-      "Operational security and ethical compliance protocols for the INSM Uganda Chapter. Protecting the structural integrity of our members and capital.",
-  });
+  useSEO();
 
   return (
     <div className="pt-32 pb-20 min-h-screen bg-brand-white text-brand-dark">

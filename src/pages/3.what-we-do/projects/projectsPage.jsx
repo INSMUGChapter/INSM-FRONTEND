@@ -6,11 +6,7 @@ import Sponsorship from "./projectSponsorship";
 import useSEO from "../../../hooks/useSEO";
 
 const whatWeDo = () => {
-  useSEO({
-    title: "Our Projects",
-    description:
-      "Explore the specific community projects and cooperative groups supported by the International Network for Single Mothers Uganda.",
-  });
+  useSEO();
 
   return (
     <div>

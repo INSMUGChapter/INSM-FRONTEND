@@ -1,3 +1,45 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/what-we-do/blog/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Ww]hats[Aa]pp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|Pinterest|SkypeUriPreview|redditbot|Embedly|Iframely).*"
+        }
+      ],
+      "destination": "/api/preview?type=blog&id=:id"
+    },
+    {
+      "source": "/what-we-do/projects/list/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Ww]hats[Aa]pp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|Pinterest|SkypeUriPreview|redditbot|Embedly|Iframely).*"
+        }
+      ],
+      "destination": "/api/preview?type=project&id=:id"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/shell.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(executive|terminal|crm|dashboard|login|forgot-password|register-superadmin|payment)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
 }

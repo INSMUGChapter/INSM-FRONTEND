@@ -9,11 +9,7 @@ import GoldStandard from "./homeGoldStandard";
 import useSEO from "../../hooks/useSEO";
 
 const Home = () => {
-  useSEO({
-    title: "Home",
-    description:
-      "Empowering single mothers to become an economic force in Uganda through cooperative action and financial literacy.",
-  });
+  useSEO();
 
   return (
     <div className="min-h-screen bg-brand-white">
