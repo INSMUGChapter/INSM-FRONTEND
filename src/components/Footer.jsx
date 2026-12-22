@@ -154,9 +154,10 @@ const Footer = () => {
               {/* Social Links */}
               <div className="flex items-center gap-6">
                 <a
-                  href="https://www.linkedin.com/in/winifred-nassanga-5459063a8/"
+                  href="https://www.linkedin.com/in/international-network-for-single-mothers-uganda-chapter-5459063a8"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="INSM Uganda on LinkedIn"
                   className="group"
                 >
                   <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/40 group-hover:border-brand-gold group-hover:text-brand-gold transition-all duration-300">
@@ -164,7 +165,10 @@ const Footer = () => {
                   </div>
                 </a>
                 <a
-                  href="#"
+                  href="https://x.com/nassanga_w50553"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="INSM Uganda on X"
                   className="group"
                 >
                   <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/40 group-hover:border-brand-gold group-hover:text-brand-gold transition-all duration-300">
